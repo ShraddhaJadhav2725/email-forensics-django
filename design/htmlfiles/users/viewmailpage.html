@@ -1,0 +1,235 @@
+<!--A Design by W3layouts
+Author: W3layout
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE html>
+<head>
+<title>{% load staticfiles %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Visitors Responsive web template, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template,
+Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, SonyEricsson, Motorola web design" />
+    {% load static %}
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+<!-- bootstrap-css -->
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" >
+<!-- //bootstrap-css -->
+<!-- Custom CSS -->
+<link href="{% static 'css/style.css' %}" rel='stylesheet' type='text/css' />
+<link href="{% static 'css/style-responsive.css' %}" rel="stylesheet"/>
+<!-- font CSS -->
+<link href='//fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300italic,400italic,500,500italic,700,700italic,900,900italic' rel='stylesheet' type='text/css'>
+<!-- font-awesome icons -->
+<link rel="stylesheet" href="{% static 'css/font.css' %}" type="text/css"/>
+<link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+<!-- //font-awesome icons -->
+<script src="{% static 'js/jquery2.0.3.min.js' %}"></script>
+</head>
+<body>
+<section id="container">
+<!--header start-->
+<header class="header fixed-top clearfix">
+<!--logo start-->
+<div class="brand">
+
+    <a href="index.html" class="logo">
+        MENU
+    </a>
+
+</div>
+<!--logo end-->
+
+<div class="nav notify-row" id="top_menu">
+    <!--  notification start -->
+    <ul class="nav top-menu">
+        <!-- settings start -->
+
+        <!-- settings end -->
+        <!-- inbox dropdown start-->
+
+        <!-- inbox dropdown end -->
+        <!-- notification dropdown start-->
+
+        <!-- notification dropdown end -->
+    </ul>
+    <!--  notification end -->
+</div>
+<h2 style="text-align:center;margin-top:30px;">E-mail Forensics: Techniques And Tools For Forensics Investigation</h2>
+</header>
+<!--header end-->
+<!--sidebar start-->
+<aside>
+    <div id="sidebar" class="nav-collapse">
+        <!-- sidebar menu start-->
+        <div class="leftside-navigation">
+            <ul class="sidebar-menu" id="nav-accordion">
+                <li>
+                    <a href="{% url 'mydetails' %}">
+
+                        <span>MY DETAILS</span>
+                    </a>
+                </li>
+
+                <li class="sub-menu">
+                    <a href="{% url 'userpage' %}">
+
+                        <span>COMPOSE MAIL</span>
+                    </a>
+
+                </li>
+
+                <li class="sub-menu">
+                    <a href="{% url 'checking_attack' %}">
+
+                        <span>VIEW E-MAIL FORENSICS DETAILS</span>
+                    </a>
+
+                </li>
+                <li class="sub-menu">
+                    <a href="{% url 'feedback' %}">
+
+                        <span>FEEDBACK</span>
+                    </a>
+
+                </li>
+                <li class="sub-menu">
+                    <a class="active" href="{% url 'userlogin' %}">
+
+                        <span>LOGOUT </span>
+                    </a>
+
+                </li>
+
+
+
+
+            </ul>             </div>
+        <!-- sidebar menu end-->
+    </div>
+</aside>
+<!--sidebar end-->
+<!--main content start-->
+<section id="main-content">
+	<section class="wrapper">
+		<div class="mail-w3agile">
+        <!-- page start-->
+        <div class="row">
+            <div class="col-sm-3 com-w3ls">
+                <section class="panel">
+                    <div class="panel-body">
+                        <a href="{% url 'userpage' %}"  class="btn btn-compose">
+                            Compose Mail
+                        </a>
+                        <ul class="nav nav-pills nav-stacked mail-nav">
+                            <li class="active"><a href="{% url 'viewmailpage' %}"> <i class="fa fa-inbox"></i> Inbox  </a></li>
+                            <li><a href="{% url 'spampage' %}"> <i class="fa fa-envelope-o"></i> Email Forensics</a></li>
+
+                        </ul>
+                    </div>
+                </section>
+
+
+            </div>
+            <div class="col-sm-9 mail-w3agile">
+                <section class="panel">
+                    <header class="panel-heading wht-bg">
+                       <h4 class="gen-case">Inbox
+
+                       </h4>
+                    </header>
+                    <div class="panel-body minimal">
+                        <div class="mail-option">
+
+
+
+
+
+
+
+                        </div>
+                        <div class="table-inbox-wrap ">
+                            <table class="table table-inbox table-hover">
+
+                        <tbody>
+                        <tr class="unread">
+
+
+                            <td class="view-message  dont-show"><a href="#">Sender</a></td>
+                            <td class="view-message "><a href="#">Message</a></td>
+                            <td class="view-message"><a href="#">Attachment</a></td>
+
+                            <td class="view-message  text-right">Action</td>
+                        </tr>
+                        {% for o in form %}
+        <tr class="unread">
+            <td class="view-message dont-show">{{o.sendermail}}</td>
+            <td class="view-message">{{o.chat}}</td>
+            <td class="view-message">
+                {% if o.attachment %}
+            <a href="{{ o.attachment.url }}" target="_blank">
+                Download File
+            </a>
+           {% else %}
+             No Attachment
+           {% endif %}
+
+            </td>
+            <td ><a href="{% url 'deleteobj' o.id %}" style="text-decoration:none;color:black">Delete</a></td>
+        </tr>
+
+
+{% endfor %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        </tbody>
+                        </table>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- page end-->
+        </div>
+</section>
+ <!-- footer -->
+		  <div class="footer">
+			<div class="wthree-copyright">
+			  <p>E-mail Forensics: Techniques And Tools For Forensics Investigation</p>
+			</div>
+		  </div>
+  <!-- / footer -->
+</section>
+
+<!--main content end-->
+</section>
+<script src="{% static 'js/bootstrap.js' %}"></script>
+<script src="{% static 'js/jquery.dcjqaccordion.2.7.js' %}"></script>
+<script src="{% static 'js/scripts.js' %}"></script>
+<script src="{% static 'js/jquery.slimscroll.js' %}"></script>
+<script src="{% static 'js/jquery.nicescroll.js' %}"></script>
+<!--[if lte IE 8]><script language="javascript" type="text/javascript" src="{% static 'js/flot-chart/excanvas.min.js' %}"></script><![endif]-->
+<script src="{% static 'js/jquery.scrollTo.js' %}"></script>
+</body>
+</html>
